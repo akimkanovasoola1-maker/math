@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КОСМОСТУК САЯКАТ: МЕНИН БИЛИМ ПЛАНЕТАМ 🚀</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Comfortaa for playful yet modern Kyrgyz Cyrillic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Comfortaa', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            950: '#040611',
+                            900: '#090d24',
+                            800: '#12193d',
+                        },
+                        neon: {
+                            cyan: '#00f3ff',
+                            magenta: '#ff00e5',
+                            purple: '#9d4edd',
+                            gold: '#ffd60a',
+                            emerald: '#00f59b'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'float-fast': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'spin-slow': 'spin 24s linear infinite',
+                        'twinkle': 'twinkle 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.75, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.06)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: 0.2, transform: 'scale(0.8)' },
+                            '50%': { opacity: 1, transform: 'scale(1.2)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #040611;
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(157, 78, 221, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(255, 0, 229, 0.16) 0%, transparent 50%),
+                radial-gradient(ellipse at center, #0b102b 0%, #040611 100%);
+        }
+
+        /* Glassmorphism HUD Panels */
+        .hud-glass {
+            background: rgba(14, 21, 56, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 243, 255, 0.28);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(0, 243, 255, 0.08);
+        }
+
+        .hud-glass-magenta {
+            background: rgba(24, 12, 52, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 0, 229, 0.35);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(255, 0, 229, 0.1);
+        }
+
+        /* 3D Stylized Planets */
+        .planet-sphere {
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .planet-sphere:hover {
+            transform: scale(1.12) translateY(-6px);
+        }
+
+        /* Planet 1: БИЛИМ (Saturn-like Neon Purple/Gold) */
+        .planet-1 {
+            background: radial-gradient(circle at 30% 30%, #ff9e00, #9d4edd 55%, #240046 95%);
+            box-shadow: inset -14px -14px 28px rgba(0,0,0,0.75), 0 0 25px rgba(157, 78, 221, 0.65);
+        }
+        .planet-1.completed {
+            box-shadow: inset -12px -12px 24px rgba(0,0,0,0.6), 0 0 40px #ffd60a, 0 0 70px rgba(255, 214, 10, 0.6);
+        }
+
+        /* Planet 2: ТҮШҮНҮҮ (Earth/Ocean Cyan/Emerald) */
+        .planet-2 {
+            background: radial-gradient(circle at 32% 28%, #00f59b, #0096c7 55%, #03045e 95%);
+            box-shadow: inset -14px -14px 28px rgba(0,0,0,0.75), 0 0 25px rgba(0, 243, 255, 0.6);
+        }
+        .planet-2.completed {
+            box-shadow: inset -12px -12px 24px rgba(0,0,0,0.6), 0 0 40px #00f3ff, 0 0 70px rgba(0, 243, 255, 0.65);
+        }
+
+        /* Planet 3: АКТИВДҮҮЛҮК (Star/Sun Golden Amber) */
+        .planet-3 {
+            background: radial-gradient(circle at 35% 30%, #fff3b0, #ff9f1c 50%, #9b2226 95%);
+            box-shadow: inset -12px -12px 25px rgba(80, 10, 0, 0.7), 0 0 28px rgba(255, 159, 28, 0.7);
+        }
+        .planet-3.completed {
+            box-shadow: inset -10px -10px 20px rgba(80, 10, 0, 0.5), 0 0 45px #ffd60a, 0 0 80px rgba(255, 214, 10, 0.75);
+        }
+
+        /* Planet 4: ЭМОЦИЯ (Mystic Magenta/Pink Moon) */
+        .planet-4 {
+            background: radial-gradient(circle at 30% 30%, #ff70a6, #ff00e5 55%, #3c096c 95%);
+            box-shadow: inset -14px -14px 28px rgba(0,0,0,0.75), 0 0 25px rgba(255, 0, 229, 0.65);
+        }
+        .planet-4.completed {
+            box-shadow: inset -12px -12px 24px rgba(0,0,0,0.6), 0 0 40px #ff00e5, 0 0 75px rgba(255, 0, 229, 0.7);
+        }
+
+        /* Planet 5: КИЙИНКИ МИССИЯ (Cosmic Cyber Blue/Violet) */
+        .planet-5 {
+            background: radial-gradient(circle at 28% 28%, #90e0ef, #4361ee 55%, #10002b 95%);
+            box-shadow: inset -14px -14px 28px rgba(0,0,0,0.75), 0 0 28px rgba(67, 97, 238, 0.7);
+        }
+        .planet-5.completed {
+            box-shadow: inset -12px -12px 24px rgba(0,0,0,0.6), 0 0 42px #00f59b, 0 0 75px rgba(0, 245, 155, 0.7);
+        }
+
+        /* Neon Text Glow */
+        .text-glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.8), 0 0 28px rgba(0, 243, 255, 0.4);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 14px rgba(255, 214, 10, 0.85), 0 0 30px rgba(255, 214, 10, 0.45);
+        }
+        .text-glow-magenta {
+            text-shadow: 0 0 14px rgba(255, 0, 229, 0.85), 0 0 30px rgba(255, 0, 229, 0.45);
+        }
+
+        /* Spaceship Transition & Blastoff */
+        #spaceship-container {
+            transition: left 1.1s cubic-bezier(0.22, 1, 0.36, 1), top 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s ease;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        .spaceship-blastoff {
+            animation: blastOff 1.8s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards !important;
+        }
+
+        @keyframes blastOff {
+            0% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+            20% {
+                transform: translate(-50%, -45%) scale(0.95) rotate(-8deg);
+            }
+            100% {
+                left: 115% !important;
+                top: -25% !important;
+                transform: translate(-50%, -50%) scale(1.6) rotate(35deg);
+                opacity: 0;
+            }
+        }
+
+        /* Rocket Flame Flicker */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+            50% { transform: scaleY(1.35) scaleX(0.85); opacity: 1; }
+        }
+        .rocket-flame {
+            transform-origin: top center;
+            animation: flameFlicker 0.15s infinite alternate;
+        }
+
+        /* Answer Card Hover */
+        .answer-option {
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .answer-option:hover {
+            transform: translateX(6px) scale(1.01);
+            border-color: #00f3ff;
+            background: rgba(0, 243, 255, 0.16);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        .answer-option.selected {
+            border-color: #ffd60a;
+            background: linear-gradient(90deg, rgba(255, 214, 10, 0.25) 0%, rgba(157, 78, 221, 0.25) 100%);
+            box-shadow: 0 0 24px rgba(255, 214, 10, 0.45);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #040611;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b3570;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f3ff;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon-cyan selection:text-space-950">
+
+    <!-- Background Starfield & Particles Canvas -->
+    <canvas id="space-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Floating Decorative Nebulae & Background Planets -->
+    <div class="fixed top-10 left-8 w-64 h-64 rounded-full bg-neon-purple/10 blur-3xl pointer-events-none z-0"></div>
+    <div class="fixed bottom-12 right-10 w-80 h-80 rounded-full bg-neon-cyan/10 blur-3xl pointer-events-none z-0"></div>
+
+    <!-- TOP HUD NAVIGATION BAR -->
+    <header class="relative z-30 w-full px-4 py-3 sm:px-6 lg:px-8 border-b border-neon-cyan/20 bg-space-950/75 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan via-neon-purple to-neon-magenta p-0.5 shadow-lg shadow-neon-cyan/30">
+                    <div class="w-full h-full bg-space-950 rounded-[10px] flex items-center justify-center text-xl">
+                        🚀
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-sm sm:text-base md:text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-white to-neon-gold">
+                        КОСМОСТУК САЯКАТ
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-cyan-200/80 font-medium tracking-wide">
+                        МЕНИН БИЛИМ ПЛАНЕТАМ • Математика рефлексиясы
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Live Session Code Indicator -->
+                <div class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-space-900/90 border border-neon-cyan/30 text-xs font-bold text-cyan-200">
+                    <span class="w-2 h-2 rounded-full bg-neon-emerald animate-ping"></span>
+                    <span>Код:</span>
+                    <span id="hud-room-code" class="text-neon-gold tracking-wider">7420</span>
+                </div>
+
+                <!-- Student Badge (visible during mission) -->
+                <div id="hud-student-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-full hud-glass text-xs sm:text-sm font-semibold text-cyan-100">
+                    <span id="hud-avatar">👨‍🚀</span>
+                    <span id="hud-student-name" class="max-w-[110px] sm:max-w-[160px] truncate">Окуучу</span>
+                    <span class="px-2 py-0.5 rounded-full bg-neon-cyan/20 text-neon-cyan font-bold text-xs" id="hud-progress-pill">0/5</span>
+                </div>
+
+                <!-- Sound Toggle Button -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" title="Үндү күйгүзүү/өчүрүү"
+                    class="p-2.5 rounded-xl hud-glass hover:border-neon-cyan text-cyan-200 hover:text-white transition active:scale-95">
+                    <span id="sound-icon" class="text-base sm:text-lg">🔊</span>
+                </button>
+
+                <!-- Standalone Single QR Code Button for All 20 Students -->
+                <button id="open-qr-modal-btn" onclick="openSharedQrModal()"
+                    class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-neon-cyan/90 to-emerald-400/90 hover:from-neon-cyan hover:to-emerald-300 border border-cyan-200/60 text-space-950 font-black text-xs sm:text-sm shadow-lg shadow-neon-cyan/30 transition active:scale-95">
+                    <span>📱</span>
+                    <span>Жалпы QR-код</span>
+                </button>
+
+                <!-- Teacher Panel Toggle -->
+                <button id="teacher-nav-btn" onclick="toggleTeacherPanel()"
+                    class="flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-neon-purple/80 to-neon-magenta/80 hover:from-neon-purple hover:to-neon-magenta border border-pink-400/40 text-white font-bold text-xs sm:text-sm shadow-lg shadow-neon-magenta/25 transition active:scale-95">
+                    <span>📊</span>
+                    <span id="teacher-btn-label">Мугалим панели</span>
+                    <span id="teacher-count-badge" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-space-950/70 text-neon-gold font-extrabold">0/20</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-20 max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 min-h-[calc(100vh-76px)] flex flex-col justify-center">
+
+        <!-- =========================================================
+             VIEW 1: START / ONBOARDING SCREEN
+        ========================================================== -->
+        <section id="view-start" class="w-full max-w-2xl mx-auto my-auto">
+            <div class="hud-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden border-2 border-neon-cyan/40">
+                <!-- Decorative Orbit Ring -->
+                <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full border border-neon-cyan/20 pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full border border-neon-magenta/20 pointer-events-none"></div>
+
+                <!-- Cute Astronaut SVG Illustration -->
+                <div class="flex justify-center mb-5">
+                    <div class="relative animate-float">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-neon-cyan/25 to-neon-purple/25 border-2 border-neon-cyan/50 flex items-center justify-center shadow-[0_0_40px_rgba(0,243,255,0.35)]">
+                            <!-- Custom SVG Cute Astronaut -->
+                            <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-lg">
+                                <!-- Backpack -->
+                                <rect x="26" y="54" width="68" height="40" rx="14" fill="#4361ee" stroke="#00f3ff" stroke-width="2.5"/>
+                                <!-- Body -->
+                                <rect x="34" y="60" width="52" height="44" rx="18" fill="#f8f9fa" stroke="#cbd5e1" stroke-width="2"/>
+                                <!-- Chest Control Panel -->
+                                <rect x="46" y="70" width="28" height="18" rx="4" fill="#1e293b" stroke="#00f3ff" stroke-width="1.5"/>
+                                <circle cx="53" cy="79" r="3" fill="#ff00e5"/>
+                                <circle cx="61" cy="79" r="3" fill="#ffd60a"/>
+                                <circle cx="69" cy="79" r="3" fill="#00f59b"/>
+                                <!-- Helmet -->
+                                <circle cx="60" cy="42" r="28" fill="#ffffff" stroke="#00f3ff" stroke-width="3"/>
+                                <!-- Visor -->
+                                <rect x="40" y="27" width="40" height="27" rx="13" fill="#090d24" stroke="#38bdf8" stroke-width="2"/>
+                                <!-- Visor Reflection -->
+                                <path d="M46 33 Q55 30 64 33" stroke="#00f3ff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                                <!-- Happy Eyes inside Visor -->
+                                <circle cx="51" cy="41" r="2.8" fill="#00f3ff"/>
+                                <circle cx="69" cy="41" r="2.8" fill="#00f3ff"/>
+                                <path d="M56 45 Q60 49 64 45" stroke="#ffd60a" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                <!-- Antenna -->
+                                <line x1="60" y1="14" x2="60" y2="6" stroke="#00f3ff" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="60" cy="5" r="4" fill="#ffd60a"/>
+                                <!-- Waving Hand -->
+                                <path d="M86 68 Q102 52 98 38" stroke="#f8f9fa" stroke-width="10" stroke-linecap="round" fill="none"/>
+                                <circle cx="98" cy="38" r="6" fill="#00f3ff"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 text-2xl animate-bounce">✨</span>
+                    </div>
+                </div>
+
+                <!-- Title & Welcome Text -->
+                <div class="text-center mb-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-neon-cyan/15 border border-neon-cyan/40 text-neon-cyan text-xs font-bold uppercase tracking-widest mb-3">
+                        Математика сабагы • Рефлексия миссиясы
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white text-glow-cyan leading-tight mb-3">
+                        КОСМОСТУК САЯКАТ:<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-gold via-amber-300 to-neon-magenta">
+                            МЕНИН БИЛИМ ПЛАНЕТАМ
+                        </span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-200 max-w-lg mx-auto leading-relaxed">
+                        Салам, жаш космонавт! Бүгүнкү математика сабагындагы ийгиликтериңди баалоо үчүн 5 сыйкырдуу планетаны багындыр!
+                    </p>
+                </div>
+
+                <!-- Student Setup Form -->
+                <form id="start-mission-form" onsubmit="startMission(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label for="student-name-input" class="block text-xs sm:text-sm font-bold text-cyan-200 uppercase tracking-wider mb-2">
+                                1. Сенин атың жана фамилияң:
+                            </label>
+                            <input type="text" id="student-name-input" required maxlength="32"
+                                placeholder="Мисалы: Асанбек уулу Нурсултан"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-space-950/80 border-2 border-neon-cyan/40 focus:border-neon-gold focus:outline-none text-white placeholder-slate-400 text-base font-semibold transition shadow-inner">
+                        </div>
+                        <div>
+                            <label for="room-code-input" class="block text-xs sm:text-sm font-bold text-neon-gold uppercase tracking-wider mb-2">
+                                Миссия коду:
+                            </label>
+                            <input type="text" id="room-code-input" required maxlength="6" value="7420"
+                                placeholder="7420"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-space-950/80 border-2 border-neon-gold/50 focus:border-neon-cyan focus:outline-none text-neon-gold text-center text-base font-black tracking-widest transition">
+                        </div>
+                    </div>
+
+                    <!-- Quick 1-20 Seat Picker for Fast Classroom Entry -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                                Же журналдагы номериңди бат танда (1–20):
+                            </span>
+                            <span id="selected-seat-label" class="text-[11px] font-bold text-neon-cyan"></span>
+                        </div>
+                        <div id="quick-seat-grid" class="grid grid-cols-10 gap-1.5">
+                            <!-- 1 to 20 seat buttons injected by JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-cyan-200 uppercase tracking-wider mb-2">
+                            2. Космонавт аватарыңды танда:
+                        </label>
+                        <div class="grid grid-cols-4 gap-2.5 sm:gap-4" id="avatar-selector">
+                            <button type="button" onclick="selectAvatar('👨‍🚀', this)" class="avatar-btn selected py-3 rounded-2xl bg-space-900/90 border-2 border-neon-gold shadow-[0_0_15px_rgba(255,214,10,0.4)] text-2xl sm:text-3xl transition hover:scale-105">
+                                👨‍🚀
+                            </button>
+                            <button type="button" onclick="selectAvatar('👩‍🚀', this)" class="avatar-btn py-3 rounded-2xl bg-space-900/70 border-2 border-white/15 text-2xl sm:text-3xl transition hover:scale-105">
+                                👩‍🚀
+                            </button>
+                            <button type="button" onclick="selectAvatar('🤖', this)" class="avatar-btn py-3 rounded-2xl bg-space-900/70 border-2 border-white/15 text-2xl sm:text-3xl transition hover:scale-105">
+                                🤖
+                            </button>
+                            <button type="button" onclick="selectAvatar('👽', this)" class="avatar-btn py-3 rounded-2xl bg-space-900/70 border-2 border-white/15 text-2xl sm:text-3xl transition hover:scale-105">
+                                👽
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-neon-cyan via-blue-500 to-neon-magenta hover:from-cyan-300 hover:to-pink-500 text-space-950 font-black text-base sm:text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(0,243,255,0.5)] hover:shadow-[0_0_45px_rgba(255,0,229,0.65)] transition transform hover:-translate-y-0.5 active:scale-98 flex items-center justify-center gap-3">
+                        <span>🚀</span>
+                        <span>САЯКАТТЫ БАШТОО!</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: MAIN INTERACTIVE SPACE MAP (5 PLANETS + SPACESHIP)
+        ========================================================== -->
+        <section id="view-space-map" class="hidden w-full flex-col items-center">
+            
+            <!-- Instruction & Progress HUD Banner -->
+            <div class="w-full max-w-4xl hud-glass rounded-2xl p-4 sm:px-6 sm:py-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <span class="text-2xl sm:text-3xl animate-pulse">🛸</span>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-neon-cyan">
+                            Ар бир планетаны басып, рефлексия суроосуна жооп бер!
+                        </h3>
+                        <p class="text-xs text-slate-300">
+                            Бардык 5 планетаны жарыктандыргандан кийин космостук кемең учуп чыгат.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full sm:w-56 flex flex-col gap-1.5">
+                    <div class="flex justify-between text-xs font-bold">
+                        <span class="text-cyan-200">Миссия прогресси:</span>
+                        <span id="map-progress-text" class="text-neon-gold">0 / 5 планета</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-space-950 border border-neon-cyan/30 overflow-hidden p-0.5">
+                        <div id="map-progress-bar" class="h-full rounded-full bg-gradient-to-r from-neon-cyan via-neon-purple to-neon-gold transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE SOLAR SYSTEM ARENA -->
+            <div id="solar-arena" class="relative w-full max-w-6xl min-h-[540px] sm:min-h-[520px] md:min-h-[500px] hud-glass rounded-3xl p-4 sm:p-8 border border-neon-cyan/30 overflow-hidden flex flex-col justify-between">
+                
+                <!-- SVG Orbit Path Line connecting the 5 planets (Desktop/Tablet) -->
+                <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 1000 500" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.6"/>
+                            <stop offset="50%" stop-color="#ff00e5" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#ffd60a" stop-opacity="0.8"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M 110 340 Q 260 110, 320 210 T 520 350 T 720 170 T 890 280" 
+                          fill="none" stroke="url(#orbitGrad)" stroke-width="3" stroke-dasharray="10 10" />
+                </svg>
+
+                <!-- FLYING SPACESHIP (Moves dynamically to selected planets!) -->
+                <div id="spaceship-container" class="hidden md:flex flex-col items-center absolute" style="left: 7%; top: 76%; transform: translate(-50%, -50%);">
+                    <div class="relative animate-float-fast">
+                        <!-- Spaceship SVG -->
+                        <svg viewBox="0 0 100 100" class="w-16 h-16 lg:w-20 lg:h-20 drop-shadow-[0_0_18px_rgba(0,243,255,0.9)]">
+                            <!-- Rocket Flame -->
+                            <path class="rocket-flame" d="M40 76 L50 98 L60 76 Z" fill="#ffd60a"/>
+                            <path class="rocket-flame" d="M44 76 L50 90 L56 76 Z" fill="#ff0055"/>
+                            <!-- Left & Right Fins -->
+                            <path d="M32 58 L16 76 L34 72 Z" fill="#ff00e5" stroke="#ffffff" stroke-width="1.5"/>
+                            <path d="M68 58 L84 76 L66 72 Z" fill="#ff00e5" stroke="#ffffff" stroke-width="1.5"/>
+                            <!-- Rocket Hull -->
+                            <path d="M50 10 C32 32 32 58 36 76 L64 76 C68 58 68 32 50 10 Z" fill="#f8fafc" stroke="#00f3ff" stroke-width="2.5"/>
+                            <!-- Nose Cone -->
+                            <path d="M50 10 C43 20 40 27 39 32 L61 32 C60 27 57 20 50 10 Z" fill="#00f3ff"/>
+                            <!-- Window -->
+                            <circle cx="50" cy="48" r="10" fill="#090d24" stroke="#ffd60a" stroke-width="2.5"/>
+                            <circle cx="47" cy="45" r="3" fill="#00f3ff" opacity="0.8"/>
+                        </svg>
+                        <div class="px-2 py-0.5 rounded-full bg-space-950/90 border border-neon-cyan text-[10px] font-bold text-neon-cyan text-center whitespace-nowrap -mt-1">
+                            Сенин кемең
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 INTERACTIVE PLANETS GRID / CONSTELLATION -->
+                <div id="planets-constellation" class="relative z-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 md:gap-4 my-auto items-center justify-items-center py-4">
+                    <!-- Planets will be dynamically rendered here by JS for clean state binding -->
+                </div>
+
+                <!-- BOTTOM ACTION BAR: LAUNCH BUTTON (Unlocks when all 5 planets answered) -->
+                <div class="relative z-20 mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div id="mission-status-hint" class="text-xs sm:text-sm text-cyan-200 font-medium flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-neon-gold animate-ping"></span>
+                        <span>Кеңеш: Планетаны басып жооп тандаңыз.</span>
+                    </div>
+
+                    <button id="launch-mission-btn" onclick="launchMission()" disabled
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-black text-sm sm:text-base uppercase tracking-wider transition-all flex items-center justify-center gap-2.5
+                        disabled:opacity-40 disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-400 disabled:border disabled:border-slate-600
+                        enabled:bg-gradient-to-r enabled:from-neon-gold enabled:via-amber-400 enabled:to-neon-magenta enabled:text-space-950 enabled:shadow-[0_0_30px_rgba(255,214,10,0.75)] enabled:hover:scale-105 enabled:cursor-pointer">
+                        <span>🚀</span>
+                        <span id="launch-btn-text">БАРДЫК ПЛАНЕТАНЫ ТАНДАҢЫЗ (0/5)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: MISSION COMPLETE & PERSONAL CERTIFICATE SUMMARY
+        ========================================================== -->
+        <section id="view-complete" class="hidden w-full max-w-3xl mx-auto my-auto">
+            <div class="hud-glass-magenta rounded-3xl p-6 sm:p-10 border-2 border-neon-gold/60 relative overflow-hidden text-center shadow-[0_0_60px_rgba(255,0,229,0.3)]">
+                
+                <!-- Top Celebration Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neon-gold/20 border border-neon-gold text-neon-gold font-extrabold text-xs sm:text-sm tracking-widest uppercase mb-4 animate-bounce">
+                    <span>🏆</span>
+                    <span>МИССИЯ АЯКТАДЫ!</span>
+                    <span>🌟</span>
+                </div>
+
+                <!-- Required Highlighted Final Message -->
+                <h2 class="font-display font-black text-xl sm:text-3xl md:text-4xl text-white text-glow-gold leading-snug mb-2">
+                    «БҮГҮН СЕН БИЛИМ ГАЛАКТИКАСЫНДА ДАГЫ БИР ЖАҢЫ ЖЫЛДЫЗДЫ АЧТЫҢ!»
+                </h2>
+                <p class="font-display font-bold text-base sm:text-xl text-neon-cyan text-glow-cyan mb-6">
+                    «Ар бир жаңы билим — жаңы ачылыш!»
+                </p>
+
+                <!-- Student Rank & Info Card -->
+                <div class="bg-space-950/75 border border-neon-cyan/30 rounded-2xl p-4 sm:p-6 mb-6 text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <div id="cert-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center text-3xl shadow-lg">
+                                👨‍🚀
+                            </div>
+                            <div>
+                                <p class="text-xs text-cyan-300 uppercase font-bold tracking-wider">Космонавт-изилдөөчү</p>
+                                <h3 id="cert-student-name" class="text-lg sm:text-xl font-black text-white">Окуучунун аты</h3>
+                            </div>
+                        </div>
+                        <div class="px-4 py-2 rounded-xl bg-gradient-to-r from-neon-gold/20 to-amber-500/20 border border-neon-gold/50 text-right">
+                            <p class="text-[11px] text-amber-200 uppercase font-bold">Космостук наамың:</p>
+                            <p id="cert-rank-title" class="text-sm sm:text-base font-black text-neon-gold">Галактика Капитаны 🌟</p>
+                        </div>
+                    </div>
+
+                    <!-- Summary of all 5 Planet Answers -->
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                        Сенин 5 планета боюнча жеке жыйынтыгың:
+                    </h4>
+                    <div id="cert-answers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <button onclick="startNextStudent()"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neon-cyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-space-950 font-black text-sm sm:text-base uppercase tracking-wider shadow-lg shadow-neon-cyan/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span>👩‍🚀</span>
+                        <span>Кийинки окуучу</span>
+                    </button>
+
+                    <button onclick="toggleTeacherPanel(true)"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-2xl hud-glass hover:border-neon-magenta text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                        <span>📊</span>
+                        <span>Жалпы класс статистикасын көрүү</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: TEACHER ANALYTICS DASHBOARD («МУГАЛИМ ПАНЕЛИ»)
+        ========================================================== -->
+        <section id="view-teacher" class="hidden w-full max-w-6xl mx-auto">
+            <div class="hud-glass rounded-3xl p-5 sm:p-8 border border-neon-magenta/40">
+                
+                <!-- Dashboard Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/15">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                РЕАЛДУУ УБАКЫТТА ЖАҢЫЛАНУУДА
+                            </span>
+                        </div>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white text-glow-magenta">
+                            📊 МУГАЛИМ ПАНЕЛИ: КЛАССТЫН РЕФЛЕКСИЯСЫ
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            Математика сабагынын аягындагы окуучулардын жоопторунун жандуу статистикасы
+                        </p>
+                    </div>
+
+                    <!-- Teacher Controls -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="simulate20Students()" id="simulate-20-btn"
+                            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-neon-gold/25 to-amber-500/25 hover:from-neon-gold/40 hover:to-amber-500/40 border border-neon-gold/60 text-neon-gold text-xs font-extrabold transition flex items-center gap-1.5 shadow-lg shadow-neon-gold/10">
+                            <span>⚡</span>
+                            <span>20 окуучунун симуляциясы (Демо тест)</span>
+                        </button>
+                        <button onclick="askClearData()"
+                            class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-300 text-xs font-bold transition">
+                            🗑️ Жаңы сабак баштоо (Тазалоо)
+                        </button>
+                        <button onclick="toggleTeacherPanel(false)"
+                            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition">
+                            ← Оюнга кайтуу
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QR Code & Live Classroom Join Banner (For 20 Students) -->
+                <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-space-950/90 via-space-900/90 to-space-950/90 border border-neon-cyan/40 flex flex-col md:flex-row items-center justify-between gap-5">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                        <div onclick="openSharedQrModal()" title="Чоңойтуп көрүү үчүн басыңыз"
+                            class="p-3 bg-white rounded-2xl shadow-[0_0_25px_rgba(0,243,255,0.4)] shrink-0 cursor-pointer hover:scale-105 transition">
+                            <canvas id="teacher-qr-canvas" width="144" height="144" class="block rounded-lg"></canvas>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-neon-cyan/20 text-neon-cyan text-[11px] font-extrabold uppercase tracking-wider mb-1">
+                                📱 20 окуучу бир убакта кошулуу үчүн
+                            </span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-white">
+                                Бардык 20 окуучу үчүн бир QR-код!
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                                Бардык 20 окуучу бир эле ушул QR-кодду телефон камерасы менен сканерлеп, өз номерин/атын тандап оюнга киришет.
+                            </p>
+                            <button type="button" onclick="openSharedQrModal()"
+                                class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-neon-cyan/20 hover:bg-neon-cyan/30 border border-neon-cyan/50 text-neon-cyan text-xs font-extrabold transition">
+                                <span>🔍</span>
+                                <span>QR-кодду доскага чоңойтуп ачуу</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center px-6 py-3 rounded-2xl bg-space-950 border-2 border-neon-gold/60 shrink-0">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-200">Миссия коду</span>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="teacher-room-code-display" class="font-display font-black text-3xl text-neon-gold tracking-widest">7420</span>
+                            <button onclick="generateNewRoomCode()" title="Жаңы код түзүү"
+                                class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-cyan-200 transition">
+                                🔄
+                            </button>
+                        </div>
+                        <span id="connection-status-text" class="text-[10px] text-emerald-400 font-semibold mt-1">
+                            ● Түз эфир туташты
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Inline Confirmation Banner for Clearing Data (No confirm() used!) -->
+                <div id="clear-confirm-box" class="hidden mb-6 p-4 rounded-2xl bg-rose-950/80 border border-rose-500/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <p class="text-sm text-rose-100 font-semibold">
+                        ⚠️ Бардык окуучулардын жыйынтыктарын чын эле өчүрөсүзбү? Бул аракетти артка кайтаруу мүмкүн эмес.
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <button onclick="confirmClearData()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">
+                            Ооба, өчүрүү
+                        </button>
+                        <button onclick="cancelClearData()" class="px-4 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">
+                            Жок, калтыруу
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Top KPI Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-space-950/75 border border-neon-cyan/30 rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-neon-cyan/20 flex items-center justify-center text-2xl">
+                            👨‍🚀
+                        </div>
+                        <div>
+                            <p class="text-xs text-cyan-200 font-bold uppercase">Кошулган окуучулар</p>
+                            <p id="stat-total-students" class="text-3xl font-black text-white">0 / 20</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-space-950/75 border border-neon-emerald/30 rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-neon-emerald/20 flex items-center justify-center text-2xl">
+                            🚀
+                        </div>
+                        <div>
+                            <p class="text-xs text-emerald-200 font-bold uppercase">Миссияны бүтүрдү</p>
+                            <p id="stat-completed-missions" class="text-3xl font-black text-neon-emerald">0</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-space-950/75 border border-neon-gold/30 rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-neon-gold/20 flex items-center justify-center text-2xl">
+                            🪐
+                        </div>
+                        <div>
+                            <p class="text-xs text-amber-200 font-bold uppercase">«Баарын түшүндүм!»</p>
+                            <p id="stat-understood-pct" class="text-3xl font-black text-neon-gold">0%</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-space-950/75 border border-neon-magenta/30 rounded-2xl p-5 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-neon-magenta/20 flex items-center justify-center text-2xl">
+                            😍
+                        </div>
+                        <div>
+                            <p class="text-xs text-pink-200 font-bold uppercase">Позитивдүү эмоция</p>
+                            <p id="stat-positive-emotion" class="text-3xl font-black text-neon-magenta">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIVE 20-STUDENT FLEET TRACKER (20 ОКУУЧУНУН УЧУУ КАРТАСЫ) -->
+                <div class="mb-8 bg-space-950/75 border border-neon-cyan/25 rounded-2xl p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                            <span>🛸</span>
+                            <span>20 Окуучунун учуу картасы (Жандуу процесс)</span>
+                        </h3>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="flex items-center gap-1 text-neon-emerald"><span class="w-2.5 h-2.5 rounded-full bg-neon-emerald inline-block"></span> Учуп кетти (5/5)</span>
+                            <span class="flex items-center gap-1 text-neon-cyan"><span class="w-2.5 h-2.5 rounded-full bg-neon-cyan inline-block"></span> Жооп берүүдө</span>
+                            <span class="flex items-center gap-1 text-slate-500"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block"></span> Бош орун</span>
+                        </div>
+                    </div>
+                    <div id="live-fleet-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
+                        <!-- 20 live student slots rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- 5 Planets Statistics Breakdown -->
+                <h3 class="font-display font-bold text-lg text-cyan-200 mb-4 flex items-center gap-2">
+                    <span>🪐</span>
+                    <span>Ар бир планета боюнча жооптордун статистикасы</span>
+                </h3>
+                <div id="teacher-planets-stats" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                    <!-- Planet breakdown cards injected dynamically -->
+                </div>
+
+                <!-- Individual Student Results Table -->
+                <div class="bg-space-950/75 border border-white/15 rounded-2xl overflow-hidden">
+                    <div class="px-5 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                            <span>📋</span>
+                            <span>Бардык окуучулардын жеке жыйынтыктары</span>
+                        </h3>
+                        <div class="flex items-center gap-2">
+                            <select id="table-filter-select" onchange="renderTeacherDashboard()"
+                                class="px-3 py-1.5 rounded-xl bg-space-900 border border-white/15 text-xs text-cyan-200 font-semibold focus:outline-none">
+                                <option value="all">Баары</option>
+                                <option value="completed">Миссияны бүтүргөндөр (5/5)</option>
+                                <option value="in_progress">Жооп берип жаткандар</option>
+                            </select>
+                            <span class="text-xs text-slate-400" id="table-count-label">0 жазуу</span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-space-900/90 text-[11px] uppercase tracking-wider text-cyan-200 border-b border-white/10">
+                                    <th class="py-3.5 px-4">Окуучу</th>
+                                    <th class="py-3.5 px-2">Статус</th>
+                                    <th class="py-3.5 px-3">🪐 Билим</th>
+                                    <th class="py-3.5 px-3">🌍 Түшүнүү</th>
+                                    <th class="py-3.5 px-3">⭐ Активдүүлүк</th>
+                                    <th class="py-3.5 px-3">🌙 Эмоция</th>
+                                    <th class="py-3.5 px-3">🚀 Кийинки миссия</th>
+                                    <th class="py-3.5 px-4 text-right">Убактысы</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-results-tbody" class="divide-y divide-white/10 text-xs sm:text-sm">
+                                <!-- Filled dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="empty-table-state" class="hidden py-12 text-center text-slate-400">
+                        <p class="text-3xl mb-2">🔭</p>
+                        <p class="font-semibold text-sm">Азырынча бир да окуучу миссияны аяктай элек.</p>
+                        <p class="text-xs mt-1">Окуучулар жооп бергенде жыйынтыктар ушул жерде автоматтык түрдө пайда болот.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         PLANET QUESTION MODAL
+    ========================================================== -->
+    <div id="planet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-space-950/80 backdrop-blur-md transition-opacity">
+        <div class="hud-glass rounded-3xl w-full max-w-lg p-6 sm:p-8 border-2 border-neon-cyan/50 relative transform transition-all scale-100 shadow-[0_0_50px_rgba(0,243,255,0.3)]">
+            
+            <!-- Close Button -->
+            <button onclick="closePlanetModal()" aria-label="Жабуу"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-rose-500/80 text-white flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+
+            <!-- Planet Header -->
+            <div class="flex items-center gap-4 mb-5">
+                <div id="modal-planet-icon" class="w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-lg shrink-0">
+                    🪐
+                </div>
+                <div>
+                    <span id="modal-planet-badge" class="text-xs font-extrabold uppercase tracking-widest text-neon-cyan">
+                        1-планета
+                    </span>
+                    <h3 id="modal-planet-title" class="font-display font-black text-2xl text-white">
+                        «БИЛИМ»
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="p-4 rounded-2xl bg-space-950/75 border border-white/10 mb-5">
+                <p id="modal-question-text" class="text-base sm:text-lg font-bold text-amber-200 leading-snug">
+                    Бүгүнкү сабакта эмнени үйрөндүң?
+                </p>
+            </div>
+
+            <!-- Answer Options Container -->
+            <div id="modal-options-list" class="space-y-3">
+                <!-- Buttons injected dynamically -->
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================================
+         STANDALONE SHARED CLASS QR-CODE MODAL (FOR ALL 20 STUDENTS)
+    ========================================================== -->
+    <div id="shared-qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-space-950/85 backdrop-blur-md overflow-y-auto">
+        <div class="hud-glass rounded-3xl w-full max-w-xl p-6 sm:p-8 border-2 border-neon-cyan/60 relative shadow-[0_0_60px_rgba(0,243,255,0.4)] text-center my-auto">
+            
+            <!-- Close Button -->
+            <button onclick="closeSharedQrModal()" aria-label="Жабуу"
+                class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-rose-500/80 text-white flex items-center justify-center font-bold text-lg transition">
+                ✕
+            </button>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-neon-cyan/20 border border-neon-cyan/50 text-neon-cyan text-xs font-extrabold uppercase tracking-widest mb-2">
+                🚀 Бирдиктүү кирүү чекити • 20 окуучуга
+            </span>
+            <h2 class="font-display font-black text-xl sm:text-2xl md:text-3xl text-white text-glow-cyan mb-2">
+                БАРДЫК 20 ОКУУЧУ ҮЧҮН БИР QR-КОД
+            </h2>
+            <p class="text-xs sm:text-sm text-cyan-100/90 max-w-md mx-auto mb-5 leading-relaxed">
+                Бардык 20 окуучу бир эле ушул QR-кодду телефон камерасы менен сканерлеп, өз номерин/атын тандап оюнга киришет.
+            </p>
+
+            <!-- Large High-Contrast Crisp White QR Card (320x320 Canvas + 24px Pure White Quiet Zone) -->
+            <div class="inline-flex flex-col items-center justify-center p-6 bg-white rounded-3xl shadow-[0_0_45px_rgba(0,243,255,0.55)] border-4 border-neon-cyan mb-5">
+                <canvas id="modal-shared-qr-canvas" width="320" height="320" class="block"></canvas>
+                <span class="mt-3 text-xs font-black uppercase tracking-widest text-space-950">
+                    📱 Телефон камерасын багыттаңыз
+                </span>
+            </div>
+
+            <!-- Big 4-Digit Mission Code -->
+            <div class="max-w-md mx-auto mb-4 px-5 py-3 rounded-2xl bg-space-950/90 border-2 border-neon-gold/60 flex items-center justify-between gap-3">
+                <div class="text-left">
+                    <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-200">МИССИЯ КОДУ (4 орундуу код)</span>
+                    <span class="text-xs text-slate-400">Окуучулар кол менен кирсе да болот</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="modal-room-code-display" class="font-display font-black text-3xl text-neon-gold tracking-widest">7420</span>
+                    <button type="button" onclick="generateNewRoomCode()" title="Жаңы код түзүү"
+                        class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-cyan-200 transition">
+                        🔄
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons: Download PNG & Copy Link -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto mb-4">
+                <button type="button" onclick="downloadQrPng()"
+                    class="px-4 py-3.5 rounded-2xl bg-gradient-to-r from-neon-gold via-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-space-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-neon-gold/30 transition flex items-center justify-center gap-2 active:scale-95">
+                    <span>📥</span>
+                    <span>QR-кодду PNG кылып жүктөө</span>
+                </button>
+
+                <button type="button" id="copy-room-link-btn" onclick="copySharedRoomLink()"
+                    class="px-4 py-3.5 rounded-2xl bg-gradient-to-r from-neon-cyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-space-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-neon-cyan/30 transition flex items-center justify-center gap-2 active:scale-95">
+                    <span>🔗</span>
+                    <span id="copy-link-btn-label">Шилтемени көчүрүү</span>
+                </button>
+            </div>
+
+            <!-- Editable Hosted URL Input (Live updates QR on every keystroke) -->
+            <div class="max-w-md mx-auto text-left bg-space-950/80 border border-white/15 rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="qr-custom-url-input" class="text-[11px] font-bold uppercase tracking-wider text-cyan-200">
+                        Сайттын шилтемеси (URL):
+                    </label>
+                    <span id="qr-url-warning-badge" class="hidden text-[10px] font-bold text-amber-300">
+                        ⚠️ Шилтемени киргизиңиз
+                    </span>
+                </div>
+
+                <input type="text" id="qr-custom-url-input" oninput="onCustomQrUrlInput(this.value)"
+                    placeholder="https://example.com/kosmostuk_sayakat.html?room=7420"
+                    class="w-full px-3 py-2.5 rounded-xl bg-space-900 border border-neon-cyan/40 focus:border-neon-gold focus:outline-none text-xs sm:text-sm text-white font-mono">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC (WITH REAL-TIME 20-STUDENT SYNC)
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. PLANETS REFLECTION DATA (5 PLANETS)
+        // ==========================================
+        const PLANETS_DATA = [
+            {
+                id: 1,
+                codeName: '1-планета',
+                title: '«БИЛИМ»',
+                emoji: '🪐',
+                sphereClass: 'planet-1',
+                accentColor: '#ffd60a',
+                question: 'Бүгүнкү сабакта эмнени үйрөндүң?',
+                options: [
+                    'Баарын түшүндүм!',
+                    'Көп нерсени үйрөндүм.',
+                    'Дагы машыгышым керек.'
+                ],
+                shipPos: { left: '13%', top: '65%' }
+            },
+            {
+                id: 2,
+                codeName: '2-планета',
+                title: '«ТҮШҮНҮҮ»',
+                emoji: '🌍',
+                sphereClass: 'planet-2',
+                accentColor: '#00f3ff',
+                question: 'Тапшырмаларды аткаруу канчалык жеңил болду?',
+                options: [
+                    'Абдан жеңил.',
+                    'Орточо.',
+                    'Кыйын болду.'
+                ],
+                shipPos: { left: '32%', top: '34%' }
+            },
+            {
+                id: 3,
+                codeName: '3-планета',
+                title: '«АКТИВДҮҮЛҮК»',
+                emoji: '⭐',
+                sphereClass: 'planet-3',
+                accentColor: '#ff9f1c',
+                question: 'Сабакта канчалык активдүү катыштың?',
+                options: [
+                    'Бардык тапшырмаларды аткардым.',
+                    'Кээ бирлерине катыштым.',
+                    'Көбүрөөк аракет кылышым керек.'
+                ],
+                shipPos: { left: '51%', top: '68%' }
+            },
+            {
+                id: 4,
+                codeName: '4-планета',
+                title: '«ЭМОЦИЯ»',
+                emoji: '🌙',
+                sphereClass: 'planet-4',
+                accentColor: '#ff00e5',
+                question: 'Бүгүнкү сабак сага кандай таасир калтырды?',
+                options: [
+                    '😍 Абдан жакты!',
+                    '😊 Жакшы болду.',
+                    '😐 Кадимкидей.',
+                    '😔 Кыйын болду.'
+                ],
+                shipPos: { left: '70%', top: '32%' }
+            },
+            {
+                id: 5,
+                codeName: '5-планета',
+                title: '«КИЙИНКИ МИССИЯ»',
+                emoji: '🚀',
+                sphereClass: 'planet-5',
+                accentColor: '#00f59b',
+                question: 'Кийинки сабакта эмнеге жетишүүнү каалайсың?',
+                options: [
+                    'Жаңы билим алууга.',
+                    'Кыйын тапшырмаларды чыгарууга.',
+                    'Өзүмдү сынап көрүүгө.',
+                    'Дагы активдүү болууга.'
+                ],
+                shipPos: { left: '88%', top: '54%' }
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE & ROOM CONFIGURATION
+        // ==========================================
+        const ROOM_KEY = 'kosmostuk_sayakat_room_code';
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialRoomCode = (urlParams.get('room') || localStorage.getItem(ROOM_KEY) || '7420').toUpperCase();
+
+        const state = {
+            roomCode: initialRoomCode,
+            currentView: 'start',
+            previousViewBeforeTeacher: 'start',
+            studentId: null,
+            seatNumber: null,
+            studentName: '',
+            avatar: '👨‍🚀',
+            answers: {},
+            completed: false,
+            activePlanetId: null,
+            soundEnabled: true,
+            submissions: [],
+            firebaseReady: false,
+            simulating: false
+        };
+
+        // ==========================================
+        // 3. WEB AUDIO API SPACE SOUND SYNTHESIZER
+        // ==========================================
+        let audioCtx = null;
+
+        function ensureAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playTone(type) {
+            if (!state.soundEnabled) return;
+            try {
+                ensureAudioCtx();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(840, now + 0.08);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'planetComplete') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.09);
+                    osc.frequency.setValueAtTime(659.25, now + 0.18);
+                    osc.frequency.setValueAtTime(880, now + 0.27);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'launch') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(980, now + 0.85);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+                    osc.start(now);
+                    osc.stop(now + 0.9);
+                }
+            } catch (err) {
+                // Ignore audio restriction errors gracefully
+            }
+        }
+
+        window.toggleSound = function() {
+            state.soundEnabled = !state.soundEnabled;
+            const iconEl = document.getElementById('sound-icon');
+            if (iconEl) {
+                iconEl.textContent = state.soundEnabled ? '🔊' : '🔇';
+            }
+            if (state.soundEnabled) playTone('click');
+        };
+
+        // ==========================================
+        // 4. REAL-TIME CLOUD & LOCAL STORAGE SYNC
+        // ==========================================
+        let db = null;
+        let currentUser = null;
+        let unsubscribeRoom = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kosmostuk-sayakat-app';
+
+        function getLocalStorageKey() {
+            return `kosmostuk_sayakat_subs_${state.roomCode}`;
+        }
+
+        function loadLocalSubmissions() {
+            try {
+                const raw = localStorage.getItem(getLocalStorageKey());
+                state.submissions = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                state.submissions = [];
+            }
+            updateTeacherBadge();
+        }
+
+        function saveLocalSubmissions() {
+            try {
+                localStorage.setItem(getLocalStorageKey(), JSON.stringify(state.submissions));
+            } catch (e) {}
+            updateTeacherBadge();
+        }
+
+        function updateTeacherBadge() {
+            const badge = document.getElementById('teacher-count-badge');
+            if (badge) {
+                badge.textContent = `${state.submissions.length}/20`;
+            }
+        }
+
+        async function syncStudentRecord(record) {
+            if (!record || !record.id) return;
+            const idx = state.submissions.findIndex(s => s.id === record.id);
+            if (idx >= 0) {
+                state.submissions[idx] = { ...state.submissions[idx], ...record };
+            } else {
+                state.submissions.push(record);
+            }
+            saveLocalSubmissions();
+
+            if (state.currentView === 'teacher') {
+                renderTeacherDashboard();
+            }
+
+            if (state.firebaseReady && db && currentUser) {
+                try {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', `mission_room_${state.roomCode}`, String(record.id));
+                    await setDoc(ref, record, { merge: true });
+                } catch (err) {
+                    console.error('Firestore sync error:', err);
+                }
+            }
+        }
+
+        function subscribeToRoom(roomCode) {
+            if (unsubscribeRoom) {
+                unsubscribeRoom();
+                unsubscribeRoom = null;
+            }
+            loadLocalSubmissions();
+
+            if (!state.firebaseReady || !db || !currentUser) {
+                if (state.currentView === 'teacher') renderTeacherDashboard();
+                return;
+            }
+
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', `mission_room_${roomCode}`);
+                unsubscribeRoom = onSnapshot(colRef, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach(docSnap => {
+                        list.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    list.sort((a, b) => (a.seatNumber || 999) - (b.seatNumber || 999) || (a.updatedAt || 0) - (b.updatedAt || 0));
+                    state.submissions = list;
+                    saveLocalSubmissions();
+                    if (state.currentView === 'teacher') {
+                        renderTeacherDashboard();
+                    }
+                }, (err) => {
+                    console.error('Room snapshot error:', err);
+                });
+            } catch (err) {
+                console.error('Subscribe error:', err);
+            }
+        }
+
+        async function initFirebaseRealtime() {
+            loadLocalSubmissions();
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    state.firebaseReady = true;
+                    subscribeToRoom(state.roomCode);
+                }
+            } catch (err) {
+                console.warn('Running in local offline mode:', err);
+                state.firebaseReady = false;
+            }
+        }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === getLocalStorageKey()) {
+                loadLocalSubmissions();
+                if (state.currentView === 'teacher') {
+                    renderTeacherDashboard();
+                }
+            }
+        });
+
+        // ==========================================
+        // 5. QR CODE & ROOM MANAGEMENT (ISO/IEC 18004 COMPLIANT QR GENERATOR)
+        // ==========================================
+        const QR_MATRIX_ENGINE = (() => {
+            const GF_EXP = new Array(512);
+            const GF_LOG = new Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                GF_EXP[i] = x;
+                GF_LOG[x] = i;
+                x <<= 1;
+                if (x & 0x100) x ^= 0x11d;
+            }
+            for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+            const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+
+            const rsGeneratorPoly = (deg) => {
+                let poly = [1];
+                for (let i = 0; i < deg; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    const factor = GF_EXP[i];
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= gfMul(poly[j], factor);
+                    }
+                    poly = next;
+                }
+                return poly;
+            };
+
+            const rsEncode = (data, ecLen) => {
+                const gen = rsGeneratorPoly(ecLen);
+                const res = new Array(data.length + ecLen).fill(0);
+                for (let i = 0; i < data.length; i++) res[i] = data[i];
+                for (let i = 0; i < data.length; i++) {
+                    const coef = res[i];
+                    if (coef !== 0) {
+                        for (let j = 0; j < gen.length; j++) {
+                            res[i + j] ^= gfMul(gen[j], coef);
+                        }
+                    }
+                }
+                return res.slice(data.length);
+            };
+
+            // Versions 1 to 10 (ECC Level L) capacity & Reed-Solomon block definitions
+            const VERSION_TABLE = [
+                null,
+                { ver: 1, size: 21, total: 26, ecPerBlock: 7, blocks: [19], align: [] },
+                { ver: 2, size: 25, total: 44, ecPerBlock: 10, blocks: [34], align: [6, 18] },
+                { ver: 3, size: 29, total: 70, ecPerBlock: 15, blocks: [55], align: [6, 22] },
+                { ver: 4, size: 33, total: 100, ecPerBlock: 20, blocks: [80], align: [6, 26] },
+                { ver: 5, size: 37, total: 134, ecPerBlock: 26, blocks: [108], align: [6, 30] },
+                { ver: 6, size: 41, total: 172, ecPerBlock: 18, blocks: [68, 68], align: [6, 34] },
+                { ver: 7, size: 45, total: 196, ecPerBlock: 20, blocks: [78, 78], align: [6, 22, 38] },
+                { ver: 8, size: 49, total: 242, ecPerBlock: 24, blocks: [97, 97], align: [6, 24, 42] },
+                { ver: 9, size: 53, total: 292, ecPerBlock: 30, blocks: [116, 116], align: [6, 26, 46] },
+                { ver: 10, size: 57, total: 346, ecPerBlock: 18, blocks: [68, 68, 69, 69], align: [6, 28, 50] }
+            ];
+
+            function buildMatrix(text) {
+                const bytes = Array.from(new TextEncoder().encode(text));
+                const len = bytes.length;
+                let cfg = VERSION_TABLE.slice(1).find(v => {
+                    const dataCap = v.blocks.reduce((a, b) => a + b, 0);
+                    const charCountBits = v.ver <= 9 ? 8 : 16;
+                    const totalBitsNeeded = 4 + charCountBits + len * 8;
+                    return Math.ceil(totalBitsNeeded / 8) <= dataCap;
+                });
+                if (!cfg) {
+                    const trimmed = bytes.slice(0, 265);
+                    return buildMatrix(new TextDecoder().decode(new Uint8Array(trimmed)));
+                }
+
+                const dataCap = cfg.blocks.reduce((a, b) => a + b, 0);
+                const bits = [];
+                const pushBits = (val, count) => {
+                    for (let i = count - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+                };
+
+                // Byte mode indicator (0100) + character count + payload bytes
+                pushBits(0b0100, 4);
+                pushBits(len, cfg.ver <= 9 ? 8 : 16);
+                for (const b of bytes) pushBits(b, 8);
+                pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const dataCodewords = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let byteVal = 0;
+                    for (let b = 0; b < 8; b++) byteVal = (byteVal << 1) | bits[i + b];
+                    dataCodewords.push(byteVal);
+                }
+                const padBytes = [0xec, 0x11];
+                let padIdx = 0;
+                while (dataCodewords.length < dataCap) {
+                    dataCodewords.push(padBytes[padIdx++ % 2]);
+                }
+
+                // Split into Reed-Solomon blocks & interleave
+                const dataBlocks = [];
+                const ecBlocks = [];
+                let offset = 0;
+                for (const bLen of cfg.blocks) {
+                    const slice = dataCodewords.slice(offset, offset + bLen);
+                    offset += bLen;
+                    dataBlocks.push(slice);
+                    ecBlocks.push(rsEncode(slice, cfg.ecPerBlock));
+                }
+
+                const finalCodewords = [];
+                const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+                for (let i = 0; i < maxDataLen; i++) {
+                    for (const blk of dataBlocks) if (i < blk.length) finalCodewords.push(blk[i]);
+                }
+                for (let i = 0; i < cfg.ecPerBlock; i++) {
+                    for (const blk of ecBlocks) if (i < blk.length) finalCodewords.push(blk[i]);
+                }
+
+                const size = cfg.size;
+                const modules = Array.from({ length: size }, () => new Array(size).fill(null));
+                const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+
+                const setFunc = (r, c, val) => {
+                    if (r >= 0 && r < size && c >= 0 && c < size) {
+                        modules[r][c] = val;
+                        isFunc[r][c] = true;
+                    }
+                };
+
+                // Finder patterns + separators
+                const placeFinder = (r0, c0) => {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                            setFunc(r0 + r, c0 + c, inOuter && (onBorder || inInner));
+                        }
+                    }
+                };
+                placeFinder(0, 0);
+                placeFinder(0, size - 7);
+                placeFinder(size - 7, 0);
+
+                // Alignment patterns
+                const centers = cfg.align;
+                for (let i = 0; i < centers.length; i++) {
+                    for (let j = 0; j < centers.length; j++) {
+                        if ((i === 0 && j === 0) || (i === 0 && j === centers.length - 1) || (i === centers.length - 1 && j === 0)) continue;
+                        const cr = centers[i], cc = centers[j];
+                        for (let r = -2; r <= 2; r++) {
+                            for (let c = -2; c <= 2; c++) {
+                                setFunc(cr + r, cc + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
+                            }
+                        }
+                    }
+                }
+
+                // Timing patterns
+                for (let i = 8; i < size - 8; i++) {
+                    setFunc(6, i, i % 2 === 0);
+                    setFunc(i, 6, i % 2 === 0);
+                }
+
+                // Reserve format info & dark module
+                setFunc(size - 8, 8, true);
+                for (let i = 0; i < 9; i++) {
+                    if (i !== 6) {
+                        setFunc(8, i, false);
+                        setFunc(i, 8, false);
+                    }
+                }
+                for (let i = 0; i < 8; i++) {
+                    setFunc(8, size - 1 - i, false);
+                    setFunc(size - 1 - i, 8, false);
+                }
+
+                // Reserve version info for version >= 7
+                if (cfg.ver >= 7) {
+                    let rem = cfg.ver;
+                    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+                    const verBits = (cfg.ver << 12) | rem;
+                    for (let i = 0; i < 18; i++) {
+                        const bit = ((verBits >>> i) & 1) === 1;
+                        const a = size - 11 + (i % 3);
+                        const b = Math.floor(i / 3);
+                        setFunc(a, b, bit);
+                        setFunc(b, a, bit);
+                    }
+                }
+
+                // Zig-zag data placement with Mask 0 ((r + c) % 2 === 0)
+                const allBits = [];
+                for (const cw of finalCodewords) {
+                    for (let b = 7; b >= 0; b--) allBits.push((cw >>> b) & 1);
+                }
+
+                let bitIdx = 0;
+                let upward = true;
+                for (let right = size - 1; right >= 1; right -= 2) {
+                    if (right === 6) right = 5;
+                    for (let vert = 0; vert < size; vert++) {
+                        const r = upward ? size - 1 - vert : vert;
+                        for (let dx = 0; dx < 2; dx++) {
+                            const c = right - dx;
+                            if (!isFunc[r][c]) {
+                                const rawBit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                                const maskBit = ((r + c) % 2 === 0) ? 1 : 0;
+                                modules[r][c] = (rawBit ^ maskBit) === 1;
+                            }
+                        }
+                    }
+                    upward = !upward;
+                }
+
+                // ISO/IEC 18004 Format Info: ECC Level L (01) + Mask 0 (000) -> 0x77c4 (MSB bit 14 to LSB bit 0)
+                const fmt = 0x77c4;
+                for (let i = 0; i < 6; i++) setFunc(8, i, ((fmt >>> (14 - i)) & 1) === 1);
+                setFunc(8, 7, ((fmt >>> 8) & 1) === 1);
+                setFunc(8, 8, ((fmt >>> 7) & 1) === 1);
+                for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, ((fmt >>> (7 - i)) & 1) === 1);
+
+                for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, ((fmt >>> (14 - i)) & 1) === 1);
+                setFunc(7, 8, ((fmt >>> 6) & 1) === 1);
+                for (let i = 0; i < 6; i++) setFunc(5 - i, 8, ((fmt >>> (5 - i)) & 1) === 1);
+
+                return modules;
+            }
+
+            function drawToCanvas(canvas, text) {
+                if (!canvas) return;
+                const ctx2d = canvas.getContext('2d');
+                const matrix = buildMatrix(text);
+                const count = matrix.length;
+                const quiet = 4; // Mandatory 4-module white quiet zone
+                const totalModules = count + quiet * 2;
+                const sizePx = canvas.width;
+                const cell = sizePx / totalModules;
+
+                ctx2d.imageSmoothingEnabled = false;
+                ctx2d.fillStyle = '#FFFFFF';
+                ctx2d.fillRect(0, 0, sizePx, sizePx);
+
+                ctx2d.fillStyle = '#000000';
+                for (let r = 0; r < count; r++) {
+                    for (let c = 0; c < count; c++) {
+                        if (matrix[r][c]) {
+                            const x0 = Math.round((c + quiet) * cell);
+                            const y0 = Math.round((r + quiet) * cell);
+                            const x1 = Math.round((c + quiet + 1) * cell);
+                            const y1 = Math.round((r + quiet + 1) * cell);
+                            ctx2d.fillRect(x0, y0, x1 - x0, y1 - y0);
+                        }
+                    }
+                }
+            }
+
+            return { drawToCanvas };
+        })();
+
+        let customShareUrlOverride = null;
+
+        function getDefaultShareUrl() {
+            const rawHref = window.location.href.split('?')[0].split('#')[0];
+            if (/^https?:\/\//i.test(rawHref)) {
+                return `${rawHref}?room=${encodeURIComponent(state.roomCode)}`;
+            }
+            return `https://kosmos-bilim.kg/sayakat?room=${encodeURIComponent(state.roomCode)}`;
+        }
+
+        function getActiveShareUrl() {
+            if (customShareUrlOverride !== null && customShareUrlOverride.trim() !== '') {
+                return customShareUrlOverride.trim();
+            }
+            return getDefaultShareUrl();
+        }
+
+        function isHostedHttpUrl() {
+            return /^https?:\/\//i.test(window.location.href);
+        }
+
+        function renderAllQrCanvases() {
+            const targetUrl = getActiveShareUrl();
+            const teacherCanvas = document.getElementById('teacher-qr-canvas');
+            const modalCanvas = document.getElementById('modal-shared-qr-canvas');
+
+            QR_MATRIX_ENGINE.drawToCanvas(teacherCanvas, targetUrl);
+            QR_MATRIX_ENGINE.drawToCanvas(modalCanvas, targetUrl);
+
+            const urlInput = document.getElementById('qr-custom-url-input');
+            if (urlInput && document.activeElement !== urlInput) {
+                urlInput.value = targetUrl;
+            }
+
+            const warnBadge = document.getElementById('qr-url-warning-badge');
+            if (warnBadge) {
+                if (!isHostedHttpUrl() && customShareUrlOverride === null) {
+                    warnBadge.classList.remove('hidden');
+                } else {
+                    warnBadge.classList.add('hidden');
+                }
+            }
+        }
+
+        window.openSharedQrModal = function() {
+            playTone('click');
+            document.getElementById('modal-room-code-display').textContent = state.roomCode;
+            renderAllQrCanvases();
+            const modal = document.getElementById('shared-qr-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeSharedQrModal = function() {
+            const modal = document.getElementById('shared-qr-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.onCustomQrUrlInput = function(val) {
+            customShareUrlOverride = val;
+            renderAllQrCanvases();
+        };
+
+        window.downloadQrPng = function() {
+            playTone('planetComplete');
+            const srcCanvas = document.getElementById('modal-shared-qr-canvas');
+            if (!srcCanvas) return;
+
+            // Create an export canvas with generous 32px white border + room code caption for printing
+            const pad = 32;
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = srcCanvas.width + pad * 2;
+            exportCanvas.height = srcCanvas.height + pad * 2 + 42;
+            const eCtx = exportCanvas.getContext('2d');
+
+            eCtx.fillStyle = '#FFFFFF';
+            eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+            eCtx.imageSmoothingEnabled = false;
+            eCtx.drawImage(srcCanvas, pad, pad);
+
+            eCtx.fillStyle = '#040611';
+            eCtx.font = 'bold 20px sans-serif';
+            eCtx.textAlign = 'center';
+            eCtx.fillText(`КОСМОСТУК САЯКАТ • КОД: ${state.roomCode}`, exportCanvas.width / 2, srcCanvas.height + pad + 26);
+
+            const link = document.createElement('a');
+            link.download = `QR_Kosmostuk_Sayakat_Kod_${state.roomCode}.png`;
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        };
+
+        window.copySharedRoomLink = function() {
+            playTone('click');
+            const urlToCopy = getActiveShareUrl();
+            const tempInput = document.createElement('input');
+            tempInput.value = urlToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copy-link-btn-label');
+            if (label) {
+                label.textContent = '✓ Көчүрүлдү!';
+                setTimeout(() => {
+                    label.textContent = 'Шилтемени көчүрүү';
+                }, 2000);
+            }
+        };
+
+        window.generateNewRoomCode = function() {
+            playTone('click');
+            const newCode = String(Math.floor(1000 + Math.random() * 9000));
+            state.roomCode = newCode;
+            localStorage.setItem(ROOM_KEY, newCode);
+
+            if (customShareUrlOverride && customShareUrlOverride.includes('room=')) {
+                customShareUrlOverride = customShareUrlOverride.replace(/([?&]room=)[^&]*/i, `$1${encodeURIComponent(newCode)}`);
+            } else {
+                customShareUrlOverride = null;
+            }
+
+            document.getElementById('hud-room-code').textContent = newCode;
+            document.getElementById('room-code-input').value = newCode;
+            document.getElementById('teacher-room-code-display').textContent = newCode;
+            const modalCodeEl = document.getElementById('modal-room-code-display');
+            if (modalCodeEl) modalCodeEl.textContent = newCode;
+
+            renderAllQrCanvases();
+            subscribeToRoom(newCode);
+            renderTeacherDashboard();
+        };
+
+        // ==========================================
+        // 6. NAVIGATION & VIEW MANAGEMENT
+        // ==========================================
+        function switchView(viewName) {
+            const views = {
+                start: document.getElementById('view-start'),
+                map: document.getElementById('view-space-map'),
+                complete: document.getElementById('view-complete'),
+                teacher: document.getElementById('view-teacher')
+            };
+
+            Object.values(views).forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('flex');
+            });
+
+            if (views[viewName]) {
+                views[viewName].classList.remove('hidden');
+                if (viewName === 'map') {
+                    views[viewName].classList.add('flex');
+                }
+            }
+
+            state.currentView = viewName;
+
+            const tLabel = document.getElementById('teacher-btn-label');
+            if (viewName === 'teacher') {
+                tLabel.textContent = 'Оюнга кайтуу';
+            } else {
+                tLabel.textContent = 'Мугалим панели';
+            }
+        }
+
+        window.goHome = function() {
+            playTone('click');
+            if (state.currentView === 'teacher') {
+                switchView(state.previousViewBeforeTeacher || 'start');
+            }
+        };
+
+        window.toggleTeacherPanel = function(forceOpen) {
+            playTone('click');
+            if (forceOpen === true || state.currentView !== 'teacher') {
+                if (state.currentView !== 'teacher') {
+                    state.previousViewBeforeTeacher = state.currentView;
+                }
+                document.getElementById('teacher-room-code-display').textContent = state.roomCode;
+                renderAllQrCanvases();
+                if (!state.firebaseReady) loadLocalSubmissions();
+                renderTeacherDashboard();
+                switchView('teacher');
+            } else {
+                switchView(state.previousViewBeforeTeacher || 'start');
+            }
+        };
+
+        // ==========================================
+        // 7. START SCREEN, 1-20 SEAT SELECTOR & MISSION FLOW
+        // ==========================================
+        function renderQuickSeatButtons() {
+            const grid = document.getElementById('quick-seat-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            for (let i = 1; i <= 20; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i;
+                btn.className = 'seat-btn py-1.5 rounded-lg bg-space-900/80 border border-white/15 hover:border-neon-cyan text-xs font-bold text-cyan-100 transition';
+                btn.onclick = () => selectQuickSeat(i, btn);
+                grid.appendChild(btn);
+            }
+        }
+
+        function selectQuickSeat(num, btnEl) {
+            playTone('click');
+            state.seatNumber = num;
+            document.querySelectorAll('.seat-btn').forEach(b => {
+                b.classList.remove('bg-neon-cyan', 'text-space-950', 'border-neon-cyan');
+                b.classList.add('bg-space-900/80', 'text-cyan-100', 'border-white/15');
+            });
+            btnEl.classList.remove('bg-space-900/80', 'text-cyan-100', 'border-white/15');
+            btnEl.classList.add('bg-neon-cyan', 'text-space-950', 'border-neon-cyan');
+
+            document.getElementById('selected-seat-label').textContent = `№${num} космонавт`;
+            const nameInput = document.getElementById('student-name-input');
+            if (!nameInput.value.trim() || nameInput.value.startsWith('Окуучу №')) {
+                nameInput.value = `Окуучу №${num}`;
+            }
+        }
+
+        window.selectAvatar = function(emoji, btnEl) {
+            playTone('click');
+            state.avatar = emoji;
+            document.querySelectorAll('.avatar-btn').forEach(btn => {
+                btn.classList.remove('selected', 'border-neon-gold', 'shadow-[0_0_15px_rgba(255,214,10,0.4)]');
+                btn.classList.add('border-white/15', 'bg-space-900/70');
+            });
+            btnEl.classList.add('selected', 'border-neon-gold', 'shadow-[0_0_15px_rgba(255,214,10,0.4)]');
+            btnEl.classList.remove('border-white/15', 'bg-space-900/70');
+        };
+
+        window.startMission = async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('student-name-input');
+            const roomInput = document.getElementById('room-code-input');
+            const nameVal = input.value.trim();
+            const codeVal = (roomInput.value.trim() || '7420').toUpperCase();
+            if (!nameVal) return;
+
+            playTone('planetComplete');
+            if (codeVal !== state.roomCode) {
+                state.roomCode = codeVal;
+                localStorage.setItem(ROOM_KEY, codeVal);
+                document.getElementById('hud-room-code').textContent = codeVal;
+                subscribeToRoom(codeVal);
+            }
+
+            state.studentId = `stu_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            state.studentName = nameVal;
+            state.answers = {};
+            state.completed = false;
+
+            // Register live student entry immediately so teacher sees them join!
+            const nowStr = new Date().toLocaleTimeString('ky-KG', { hour: '2-digit', minute: '2-digit' });
+            await syncStudentRecord({
+                id: state.studentId,
+                seatNumber: state.seatNumber,
+                name: state.studentName,
+                avatar: state.avatar,
+                answers: {},
+                answeredCount: 0,
+                completed: false,
+                timestamp: nowStr,
+                updatedAt: Date.now()
+            });
+
+            // Update Top HUD Badge
+            document.getElementById('hud-student-badge').classList.remove('hidden');
+            document.getElementById('hud-student-badge').classList.add('flex');
+            document.getElementById('hud-avatar').textContent = state.avatar;
+            document.getElementById('hud-student-name').textContent = state.studentName;
+
+            // Reset spaceship position
+            const ship = document.getElementById('spaceship-container');
+            ship.classList.remove('spaceship-blastoff');
+            ship.style.left = '7%';
+            ship.style.top = '76%';
+            ship.style.opacity = '1';
+
+            renderSpaceMap();
+            switchView('map');
+        };
+
+        window.startNextStudent = function() {
+            playTone('click');
+            state.studentId = null;
+            state.seatNumber = null;
+            state.studentName = '';
+            state.answers = {};
+            state.completed = false;
+            document.getElementById('student-name-input').value = '';
+            document.getElementById('selected-seat-label').textContent = '';
+            document.querySelectorAll('.seat-btn').forEach(b => {
+                b.classList.remove('bg-neon-cyan', 'text-space-950', 'border-neon-cyan');
+                b.classList.add('bg-space-900/80', 'text-cyan-100', 'border-white/15');
+            });
+            document.getElementById('hud-student-badge').classList.add('hidden');
+            document.getElementById('hud-student-badge').classList.remove('flex');
+            switchView('start');
+        };
+
+        // ==========================================
+        // 8. RENDER SPACE MAP & PLANETS
+        // ==========================================
+        function renderSpaceMap() {
+            const container = document.getElementById('planets-constellation');
+            container.innerHTML = '';
+
+            const mdOffsets = [
+                'md:translate-y-12',
+                'md:-translate-y-10',
+                'md:translate-y-14',
+                'md:-translate-y-12',
+                'md:translate-y-4'
+            ];
+
+            PLANETS_DATA.forEach((planet, idx) => {
+                const isAnswered = Boolean(state.answers[planet.id]);
+                const chosenAnswer = state.answers[planet.id] || '';
+
+                const wrapper = document.createElement('div');
+                wrapper.className = `flex flex-col items-center text-center group transition-all duration-300 ${mdOffsets[idx]}`;
+
+                wrapper.innerHTML = `
+                    <div class="relative mb-3">
+                        <div class="absolute -inset-3 rounded-full transition-opacity duration-500 ${isAnswered ? 'opacity-100 animate-spin-slow' : 'opacity-0'}"
+                             style="border: 2px dashed ${planet.accentColor};"></div>
+                        
+                        <button type="button" onclick="openPlanetModal(${planet.id})"
+                            class="planet-sphere ${planet.sphereClass} ${isAnswered ? 'completed' : ''} w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 flex flex-col items-center justify-center relative focus:outline-none">
+                            
+                            ${planet.id === 1 ? `
+                                <div class="absolute w-36 sm:w-40 h-7 border-4 border-amber-300/60 rounded-full -rotate-12 pointer-events-none"></div>
+                            ` : ''}
+
+                            <span class="text-3xl sm:text-4xl drop-shadow-md transform group-hover:scale-110 transition">
+                                ${planet.emoji}
+                            </span>
+
+                            <span class="absolute -top-1 -right-1 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shadow-md border-2 border-space-950
+                                ${isAnswered ? 'bg-neon-emerald text-space-950' : 'bg-space-900 text-cyan-300'}">
+                                ${isAnswered ? '✓' : planet.id}
+                            </span>
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="openPlanetModal(${planet.id})"
+                        class="px-3.5 py-1.5 rounded-2xl hud-glass hover:border-neon-cyan transition max-w-[190px]">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                            ${planet.codeName}
+                        </div>
+                        <div class="font-display font-extrabold text-xs sm:text-sm text-white">
+                            ${planet.title}
+                        </div>
+                        ${isAnswered ? `
+                            <div class="mt-1 pt-1 border-t border-white/15 text-[11px] font-semibold text-neon-gold truncate max-w-[165px]" title="${chosenAnswer}">
+                                ★ ${chosenAnswer}
+                            </div>
+                        ` : `
+                            <div class="mt-0.5 text-[10px] text-slate-300">
+                                Басып жооп бер →
+                            </div>
+                        `}
+                    </button>
+                `;
+
+                container.appendChild(wrapper);
+            });
+
+            updateMissionProgressUI();
+        }
+
+        function updateMissionProgressUI() {
+            const answeredCount = Object.keys(state.answers).length;
+            const total = PLANETS_DATA.length;
+            const pct = (answeredCount / total) * 100;
+
+            document.getElementById('hud-progress-pill').textContent = `${answeredCount}/${total}`;
+            document.getElementById('map-progress-text').textContent = `${answeredCount} / ${total} планета`;
+            document.getElementById('map-progress-bar').style.width = `${pct}%`;
+
+            const launchBtn = document.getElementById('launch-mission-btn');
+            const launchText = document.getElementById('launch-btn-text');
+            const hint = document.getElementById('mission-status-hint');
+
+            if (answeredCount === total) {
+                launchBtn.disabled = false;
+                launchText.textContent = 'МИССИЯНЫ АЯКТОО • УЧУУ!';
+                hint.innerHTML = `<span class="text-neon-emerald font-bold">✨ Бардык 5 планета ачылды! Эми космостук кемеңди учур!</span>`;
+            } else {
+                launchBtn.disabled = true;
+                launchText.textContent = `БАРДЫК ПЛАНЕТАНЫ ТАНДАҢЫЗ (${answeredCount}/${total})`;
+                hint.innerHTML = `<span class="inline-block w-2.5 h-2.5 rounded-full bg-neon-gold animate-ping"></span>
+                                  <span>Дагы ${total - answeredCount} планета калды. Планетаны басыңыз.</span>`;
+            }
+        }
+
+        // ==========================================
+        // 9. PLANET QUESTION MODAL INTERACTION
+        // ==========================================
+        window.openPlanetModal = function(planetId) {
+            playTone('click');
+            const planet = PLANETS_DATA.find(p => p.id === planetId);
+            if (!planet) return;
+
+            state.activePlanetId = planetId;
+
+            const ship = document.getElementById('spaceship-container');
+            if (ship && planet.shipPos) {
+                ship.style.left = planet.shipPos.left;
+                ship.style.top = planet.shipPos.top;
+            }
+
+            const iconBox = document.getElementById('modal-planet-icon');
+            iconBox.className = `w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-lg shrink-0 ${planet.sphereClass}`;
+            iconBox.textContent = planet.emoji;
+
+            document.getElementById('modal-planet-badge').textContent = planet.codeName;
+            document.getElementById('modal-planet-title').textContent = planet.title;
+            document.getElementById('modal-question-text').textContent = planet.question;
+
+            const optionsList = document.getElementById('modal-options-list');
+            optionsList.innerHTML = '';
+
+            const currentSelected = state.answers[planetId];
+
+            planet.options.forEach((optText, index) => {
+                const isSelected = currentSelected === optText;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `answer-option w-full text-left p-4 rounded-2xl border-2 flex items-center justify-between gap-3 ${
+                    isSelected ? 'selected' : 'bg-space-900/80 border-white/15 text-white'
+                }`;
+                btn.onclick = () => selectPlanetAnswer(planetId, optText);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${
+                            isSelected ? 'bg-neon-gold text-space-950' : 'bg-white/10 text-cyan-200'
+                        }">
+                            ${index + 1}
+                        </span>
+                        <span class="font-bold text-sm sm:text-base ${isSelected ? 'text-neon-gold' : 'text-white'}">
+                            ${optText}
+                        </span>
+                    </div>
+                    <span class="text-lg">${isSelected ? '🌟' : '➔'}</span>
+                `;
+
+                optionsList.appendChild(btn);
+            });
+
+            const modal = document.getElementById('planet-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closePlanetModal = function() {
+            const modal = document.getElementById('planet-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.activePlanetId = null;
+        };
+
+        async function selectPlanetAnswer(planetId, answerText) {
+            playTone('planetComplete');
+            state.answers[planetId] = answerText;
+
+            spawnBurstParticles(window.innerWidth / 2, window.innerHeight / 2, 24);
+
+            closePlanetModal();
+            renderSpaceMap();
+
+            // Push live planet progress to Firestore so teacher sees 1/5 -> 2/5 -> 3/5 in real time!
+            const answeredCount = Object.keys(state.answers).length;
+            const nowStr = new Date().toLocaleTimeString('ky-KG', { hour: '2-digit', minute: '2-digit' });
+            await syncStudentRecord({
+                id: state.studentId,
+                seatNumber: state.seatNumber,
+                name: state.studentName,
+                avatar: state.avatar,
+                answers: { ...state.answers },
+                answeredCount,
+                completed: state.completed,
+                timestamp: nowStr,
+                updatedAt: Date.now()
+            });
+
+            const nextUnanswered = PLANETS_DATA.find(p => !state.answers[p.id]);
+            const ship = document.getElementById('spaceship-container');
+            if (nextUnanswered && ship) {
+                setTimeout(() => {
+                    ship.style.left = nextUnanswered.shipPos.left;
+                    ship.style.top = nextUnanswered.shipPos.top;
+                }, 350);
+            }
+        }
+
+        // ==========================================
+        // 10. MISSION LAUNCH & FINAL SUMMARY
+        // ==========================================
+        window.launchMission = async function() {
+            if (Object.keys(state.answers).length < PLANETS_DATA.length) return;
+
+            playTone('launch');
+            state.completed = true;
+
+            const ship = document.getElementById('spaceship-container');
+            if (ship) {
+                ship.classList.add('spaceship-blastoff');
+            }
+
+            spawnBurstParticles(window.innerWidth * 0.5, window.innerHeight * 0.5, 75);
+
+            const nowStr = new Date().toLocaleTimeString('ky-KG', { hour: '2-digit', minute: '2-digit' });
+            const record = {
+                id: state.studentId || `stu_${Date.now()}`,
+                seatNumber: state.seatNumber,
+                name: state.studentName,
+                avatar: state.avatar,
+                answers: { ...state.answers },
+                answeredCount: 5,
+                completed: true,
+                timestamp: nowStr,
+                updatedAt: Date.now()
+            };
+            await syncStudentRecord(record);
+
+            setTimeout(() => {
+                renderPersonalCertificate(record);
+                switchView('complete');
+                spawnBurstParticles(window.innerWidth * 0.5, window.innerHeight * 0.3, 60);
+            }, 1350);
+        };
+
+        function determineCosmicRank(answers) {
+            if (answers[1] === 'Баарын түшүндүм!' && answers[3] === 'Бардык тапшырмаларды аткардым.') {
+                return 'Галактика Капитаны 🌟';
+            }
+            if (answers[1] === 'Көп нерсени үйрөндүм.' || answers[1] === 'Баарын түшүндүм!') {
+                return 'Жылдыз Изилдөөчү 🚀';
+            }
+            return 'Космос Пионери 🛸';
+        }
+
+        function renderPersonalCertificate(record) {
+            document.getElementById('cert-avatar').textContent = record.avatar;
+            document.getElementById('cert-student-name').textContent = record.name;
+            document.getElementById('cert-rank-title').textContent = determineCosmicRank(record.answers);
+
+            const listEl = document.getElementById('cert-answers-list');
+            listEl.innerHTML = '';
+
+            PLANETS_DATA.forEach(planet => {
+                const ans = record.answers[planet.id] || '—';
+                const item = document.createElement('div');
+                item.className = 'p-3.5 rounded-xl bg-space-900/90 border border-white/10 flex items-start gap-3';
+                item.innerHTML = `
+                    <span class="text-2xl shrink-0">${planet.emoji}</span>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                            ${planet.codeName} • ${planet.title}
+                        </p>
+                        <p class="text-sm font-bold text-white mt-0.5">
+                            ${ans}
+                        </p>
+                    </div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        // ==========================================
+        // 11. TEACHER ANALYTICS & 20-STUDENT FLEET DASHBOARD
+        // ==========================================
+        window.renderTeacherDashboard = function() {
+            const subs = state.submissions;
+            const total = subs.length;
+            const completedList = subs.filter(s => s.completed || Object.keys(s.answers || {}).length === 5);
+
+            document.getElementById('stat-total-students').textContent = `${total} / 20`;
+            document.getElementById('stat-completed-missions').textContent = completedList.length;
+
+            // KPI 3: Understood Everything %
+            const p1Answered = subs.filter(s => s.answers && s.answers[1]);
+            const understoodCount = p1Answered.filter(s => s.answers[1] === 'Баарын түшүндүм!').length;
+            const understoodPct = p1Answered.length > 0 ? Math.round((understoodCount / p1Answered.length) * 100) : 0;
+            document.getElementById('stat-understood-pct').textContent = `${understoodPct}%`;
+
+            // KPI 4: Positive Emotion %
+            const p4Answered = subs.filter(s => s.answers && s.answers[4]);
+            const positiveCount = p4Answered.filter(s =>
+                s.answers[4] === '😍 Абдан жакты!' || s.answers[4] === '😊 Жакшы болду.'
+            ).length;
+            const positivePct = p4Answered.length > 0 ? Math.round((positiveCount / p4Answered.length) * 100) : 0;
+            document.getElementById('stat-positive-emotion').textContent = `${positivePct}%`;
+
+            // Render 20-Slot Live Fleet Grid
+            const fleetGrid = document.getElementById('live-fleet-grid');
+            fleetGrid.innerHTML = '';
+            for (let i = 0; i < 20; i++) {
+                const stu = subs[i];
+                const slotCard = document.createElement('div');
+                if (stu) {
+                    const ansCount = Object.keys(stu.answers || {}).length;
+                    const isDone = stu.completed || ansCount === 5;
+                    slotCard.className = `p-2.5 rounded-xl border transition-all ${
+                        isDone
+                            ? 'bg-emerald-950/50 border-neon-emerald/60 shadow-[0_0_12px_rgba(0,245,155,0.2)]'
+                            : 'bg-space-900/90 border-neon-cyan/50 animate-pulse'
+                    }`;
+                    slotCard.innerHTML = `
+                        <div class="flex items-center justify-between gap-1.5 mb-1">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="text-base shrink-0">${stu.avatar || '👨‍🚀'}</span>
+                                <span class="text-xs font-bold text-white truncate" title="${escapeHtml(stu.name)}">${escapeHtml(stu.name)}</span>
+                            </div>
+                            <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md shrink-0 ${
+                                isDone ? 'bg-neon-emerald text-space-950' : 'bg-neon-cyan/20 text-neon-cyan'
+                            }">
+                                ${isDone ? '🚀 5/5' : `${ansCount}/5`}
+                            </span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-space-950 overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300 ${isDone ? 'bg-neon-emerald' : 'bg-neon-cyan'}"
+                                 style="width: ${(ansCount / 5) * 100}%"></div>
+                        </div>
+                    `;
+                } else {
+                    slotCard.className = 'p-2.5 rounded-xl border border-dashed border-white/10 bg-space-900/30 flex items-center justify-between opacity-50';
+                    slotCard.innerHTML = `
+                        <span class="text-[11px] font-semibold text-slate-500">Орун #${i + 1}</span>
+                        <span class="text-[10px] text-slate-600">Күтүлүүдө...</span>
+                    `;
+                }
+                fleetGrid.appendChild(slotCard);
+            }
+
+            // Render 5 Planet Breakdown Cards
+            const statsGrid = document.getElementById('teacher-planets-stats');
+            statsGrid.innerHTML = '';
+
+            PLANETS_DATA.forEach(planet => {
+                const answeredForPlanet = subs.filter(s => s.answers && s.answers[planet.id]);
+                const denom = answeredForPlanet.length;
+
+                const card = document.createElement('div');
+                card.className = 'bg-space-950/75 border border-white/15 rounded-2xl p-4 flex flex-col justify-between';
+
+                let optionsHtml = '';
+                planet.options.forEach(opt => {
+                    const count = answeredForPlanet.filter(s => s.answers[planet.id] === opt).length;
+                    const pct = denom > 0 ? Math.round((count / denom) * 100) : 0;
+
+                    optionsHtml += `
+                        <div class="mt-2.5">
+                            <div class="flex justify-between text-xs mb-1 gap-2">
+                                <span class="text-slate-200 font-medium truncate" title="${opt}">${opt}</span>
+                                <span class="font-bold text-neon-cyan shrink-0">${count} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-space-900 overflow-hidden">
+                                <div class="h-full rounded-full transition-all duration-500" 
+                                     style="width: ${pct}%; background-color: ${planet.accentColor};"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">${planet.emoji}</span>
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase text-cyan-300 block">${planet.codeName}</span>
+                                    <h4 class="font-display font-bold text-sm text-white">${planet.title}</h4>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400">${denom} жооп</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">${planet.question}</p>
+                        <div class="mt-2">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                `;
+                statsGrid.appendChild(card);
+            });
+
+            // Filter & Render Students Results Table
+            const filterVal = document.getElementById('table-filter-select')?.value || 'all';
+            const filteredSubs = subs.filter(s => {
+                const isDone = s.completed || Object.keys(s.answers || {}).length === 5;
+                if (filterVal === 'completed') return isDone;
+                if (filterVal === 'in_progress') return !isDone;
+                return true;
+            });
+
+            document.getElementById('table-count-label').textContent = `${filteredSubs.length} окуучу`;
+
+            const tbody = document.getElementById('students-results-tbody');
+            const emptyState = document.getElementById('empty-table-state');
+            tbody.innerHTML = '';
+
+            if (filteredSubs.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filteredSubs.forEach(sub => {
+                    const ansObj = sub.answers || {};
+                    const ansCount = Object.keys(ansObj).length;
+                    const isDone = sub.completed || ansCount === 5;
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-white/5 transition';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-bold text-white whitespace-nowrap">
+                            <span class="mr-1.5 text-base">${sub.avatar || '👨‍🚀'}</span>
+                            ${escapeHtml(sub.name)}
+                        </td>
+                        <td class="py-3 px-2 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                                isDone
+                                    ? 'bg-neon-emerald/20 text-neon-emerald border border-neon-emerald/40'
+                                    : 'bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/40'
+                            }">
+                                ${isDone ? '🚀 Бүттү' : `⏳ ${ansCount}/5`}
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-amber-200 font-medium">${escapeHtml(ansObj[1] || '—')}</td>
+                        <td class="py-3 px-3 text-cyan-200 font-medium">${escapeHtml(ansObj[2] || '—')}</td>
+                        <td class="py-3 px-3 text-emerald-200 font-medium">${escapeHtml(ansObj[3] || '—')}</td>
+                        <td class="py-3 px-3 text-pink-200 font-medium">${escapeHtml(ansObj[4] || '—')}</td>
+                        <td class="py-3 px-3 text-indigo-200 font-medium">${escapeHtml(ansObj[5] || '—')}</td>
+                        <td class="py-3 px-4 text-right text-slate-400 text-xs whitespace-nowrap">${escapeHtml(sub.timestamp || '')}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        };
+
+        // ==========================================
+        // 12. 20-STUDENT SIMULTANEOUS LIVE SIMULATION
+        // ==========================================
+        window.simulate20Students = async function() {
+            if (state.simulating) return;
+            state.simulating = true;
+            playTone('launch');
+
+            const simBtn = document.getElementById('simulate-20-btn');
+            if (simBtn) {
+                simBtn.disabled = true;
+                simBtn.innerHTML = '<span>⏳</span><span>20 окуучу кошулуп жатат...</span>';
+            }
+
+            const names20 = [
+                'Айпери Касымова', 'Эрмек Токтогулов', 'Нурайым Алмазова', 'Бекзат Садыков',
+                'Аяна Жумабекова', 'Дастан Осмонов', 'Медина Исакова', 'Азамат Турсунов',
+                'Сезим Абдыкадырова', 'Байэл Маматов', 'Арууке Сыдыкова', 'Нурислам Келдибеков',
+                'Жибек Асанова', 'Арген Бактыбеков', 'Акмарал Таалайбекова', 'Элдар Кубанычбеков',
+                'Мээрим Болотова', 'Алихан Нурланов', 'Бегимай Кадырова', 'Санжар Эсенгулов'
+            ];
+            const avatars = ['👨‍🚀', '👩‍🚀', '🤖', '👽'];
+
+            const pickWeighted = (arr, weights) => {
+                const r = Math.random();
+                let acc = 0;
+                for (let i = 0; i < arr.length; i++) {
+                    acc += weights[i];
+                    if (r <= acc) return arr[i];
+                }
+                return arr[0];
+            };
+
+            const nowStr = new Date().toLocaleTimeString('ky-KG', { hour: '2-digit', minute: '2-digit' });
+
+            // Create 20 students joining nearly simultaneously and answering planets progressively
+            const students = names20.map((name, idx) => ({
+                id: `sim_20_${Date.now()}_${idx}`,
+                seatNumber: idx + 1,
+                name,
+                avatar: avatars[idx % avatars.length],
+                answers: {},
+                answeredCount: 0,
+                completed: false,
+                timestamp: nowStr,
+                updatedAt: Date.now() + idx
+            }));
+
+            // Step 0: All 20 join the room at once
+            await Promise.all(students.map(s => syncStudentRecord(s)));
+
+            // Steps 1 to 5: Students answer planets 1 through 5 in staggered waves
+            for (let pId = 1; pId <= 5; pId++) {
+                await new Promise(res => setTimeout(res, 550));
+                const planet = PLANETS_DATA.find(p => p.id === pId);
+                const weights = planet.options.length === 3 ? [0.55, 0.30, 0.15] : [0.50, 0.30, 0.12, 0.08];
+
+                await Promise.all(students.map(async (s) => {
+                    s.answers[pId] = pickWeighted(planet.options, weights);
+                    s.answeredCount = pId;
+                    s.completed = (pId === 5);
+                    s.updatedAt = Date.now();
+                    await syncStudentRecord(s);
+                }));
+            }
+
+            playTone('planetComplete');
+            spawnBurstParticles(window.innerWidth * 0.5, window.innerHeight * 0.3, 65);
+
+            if (simBtn) {
+                simBtn.disabled = false;
+                simBtn.innerHTML = '<span>⚡</span><span>20 окуучунун симуляциясы (Демо тест)</span>';
+            }
+            state.simulating = false;
+        };
+
+        window.askClearData = function() {
+            playTone('click');
+            document.getElementById('clear-confirm-box').classList.remove('hidden');
+        };
+
+        window.cancelClearData = function() {
+            document.getElementById('clear-confirm-box').classList.add('hidden');
+        };
+
+        window.confirmClearData = async function() {
+            playTone('click');
+            const currentIds = state.submissions.map(s => String(s.id));
+            state.submissions = [];
+            localStorage.removeItem(getLocalStorageKey());
+            document.getElementById('clear-confirm-box').classList.add('hidden');
+            updateTeacherBadge();
+            renderTeacherDashboard();
+
+            if (state.firebaseReady && db && currentUser) {
+                try {
+                    await Promise.all(
+                        currentIds.map(id =>
+                            deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `mission_room_${state.roomCode}`, id))
+                        )
+                    );
+                } catch (err) {
+                    console.error('Error clearing Firestore room:', err);
+                }
+            }
+        };
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==========================================
+        // 13. ANIMATED STARFIELD & PARTICLE CANVAS
+        // ==========================================
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let burstParticles = [];
+        let shootingStars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(180, Math.floor((canvas.width * canvas.height) / 8000));
+            const colors = ['#ffffff', '#00f3ff', '#ffd60a', '#ff00e5', '#c77dff'];
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 1.8 + 0.4,
+                    alpha: Math.random(),
+                    speed: (Math.random() * 0.015) + 0.004,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function spawnBurstParticles(x, y, amount = 30) {
+            const colors = ['#00f3ff', '#ffd60a', '#ff00e5', '#00f59b', '#ffffff'];
+            for (let i = 0; i < amount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                burstParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: Math.random() * 4 + 2,
+                    alpha: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function animateSpaceCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            if (Math.random() < 0.008 && shootingStars.length < 2) {
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.8,
+                    y: Math.random() * canvas.height * 0.4,
+                    vx: 9 + Math.random() * 5,
+                    vy: 4 + Math.random() * 3,
+                    life: 1
+                });
+            }
+
+            shootingStars.forEach((ss, idx) => {
+                ss.x += ss.vx;
+                ss.y += ss.vy;
+                ss.life -= 0.025;
+
+                if (ss.life <= 0) {
+                    shootingStars.splice(idx, 1);
+                    return;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = ss.life;
+                const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 6, ss.y - ss.vy * 6);
+                grad.addColorStop(0, '#00f3ff');
+                grad.addColorStop(1, 'transparent');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(ss.x, ss.y);
+                ctx.lineTo(ss.x - ss.vx * 6, ss.y - ss.vy * 6);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            burstParticles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08;
+                p.alpha -= 0.018;
+
+                if (p.alpha <= 0) {
+                    burstParticles.splice(idx, 1);
+                    return;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            requestAnimationFrame(animateSpaceCanvas);
+        }
+
+        // ==========================================
+        // 14. INITIALIZATION ON WINDOW LOAD
+        // ==========================================
+        window.addEventListener('resize', resizeCanvas);
+
+        window.onload = function () {
+            resizeCanvas();
+            animateSpaceCanvas();
+            renderQuickSeatButtons();
+            document.getElementById('hud-room-code').textContent = state.roomCode;
+            document.getElementById('room-code-input').value = state.roomCode;
+            renderAllQrCanvases();
+            initFirebaseRealtime();
+        };
+    </script>
+</body>
+</html>
